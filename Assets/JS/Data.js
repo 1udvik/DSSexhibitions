@@ -6,7 +6,7 @@
  * Loads the processed research dataset from JSON.
  */
 
-const DATA_URL = "/DSSexhibitions/data/processed/exhibitions.json";
+const DATA_URL = "/DSSexhibitions/Data/Processed/exhibitions.json";
 
 let exhibitionsData = null;
 
