@@ -25,7 +25,7 @@ jobs:
         run: python Scripts/Download_Data.py
 
       - name: Process working CSV data
-        run: python scripts/Process_Data.py
+        run: python Scripts/Process_Data.py
 
       - name: Commit updated data
         run: |
