@@ -1,1 +1,39 @@
 
+name: Update Dataverse Data
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  download:
+    name: Download latest Dataverse dataset
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Download Excel file from Dataverse
+        run: python scripts/download_data.py
+
+      - name: Commit updated data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add data/source/
+
+          if git diff --cached --quiet; then
+            echo "No changes in Dataverse data."
+          else
+            git commit -m "Update dataset from Dataverse"
+            git push
+          fi
