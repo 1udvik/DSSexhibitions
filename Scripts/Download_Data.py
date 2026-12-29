@@ -61,7 +61,7 @@ with urllib.request.urlopen(metadata_request) as response:
 
 # Find the Excel file
 
-files = metadata["data"]["files"]
+files = metadata["data"]["latestVersion"]["files"]
 
 matching_file = next(
 
