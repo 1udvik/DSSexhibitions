@@ -1,0 +1,11 @@
+# Visualisations
+This directory contains the interactive visualisations developed for the Dead Sea Scrolls Exhibitions project.
+
+Each visualisation is maintained in a separate directory.
+
+## Visualisations
+- Map – Geographic distribution of exhibitions.
+- Timeline – Chronological overview of exhibitions.
+- Statistics – Quantitative analysis of exhibition data.
+- Manuscripts – Exploration of manuscripts and fragments.
+- Networks – Connections between exhibitions, institutions, and curators.
