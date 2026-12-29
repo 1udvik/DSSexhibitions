@@ -2,7 +2,7 @@
 import {
     loadExhibitions,
     getColumnNames
-} from "./data.js";
+} from "./Data.js";
 
 let allRecords = [];
 let filteredRecords = [];
