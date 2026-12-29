@@ -1,0 +1,8 @@
+# Scripts
+This directory contains scripts used to retrieve, validate, transform, and prepare data for the project's visualisations.
+
+## Planned scripts
+
+- `download_data.py` – Retrieve the latest published dataset from Dataverse.
+- `process_data.py` – Process and transform the retrieved data.
+- `validate_data.py` – Check data consistency and completeness.
