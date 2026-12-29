@@ -52,8 +52,15 @@ metadata_url = (
 
 print("Retrieving Dataverse metadata...")
 
-with urllib.request.urlopen(metadata_url) as response:
+metadata_request = urllib.request.Request(
+    metadata_url,
+    headers={
+        "User-Agent": "DSSexhibtions-data-sync/1.0",
+        "Accept": "application/json"
+    }
+)
 
+with urllib.request.urlopen(metadata_request) as response:
     metadata = json.loads(response.read().decode("utf-8"))
 
 # Find the Excel file
