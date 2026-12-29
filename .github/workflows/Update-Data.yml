@@ -22,7 +22,7 @@ jobs:
           python-version: "3.12"
 
       - name: Download Excel file from Dataverse
-        run: python scripts/download_data.py
+        run: python Scripts/Download_Data.py
 
       - name: Commit updated data
         run: |
