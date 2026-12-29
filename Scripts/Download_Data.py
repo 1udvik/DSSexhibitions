@@ -43,11 +43,7 @@ params = urllib.parse.urlencode({
 })
 
 metadata_url = (
-
-    f"{SERVER}/api/datasets/:persistentId/"
-
-    f"versions/:latest-published?{params}"
-
+    f"{SERVER}/api/datasets/:persistentId/?{params}"
 )
 
 print("Retrieving Dataverse metadata...")
