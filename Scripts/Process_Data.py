@@ -15,7 +15,7 @@ OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 # Read CSV and preserve original column names and values
 with open(SOURCE_FILE, "r", encoding="utf-8-sig", newline="") as file:
-    reader = csv.DictReader(file)
+    reader = csv.DictReader(file, delimiter=";")
     data = list(reader)
 
 # Save data as JSON
