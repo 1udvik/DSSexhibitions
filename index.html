@@ -1,1 +1,460 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dead Sea Scrolls Exhibitions | Research Database</title>
+
+    <meta name="description" content="An open-access research database documenting exhibitions of the Dead Sea Scrolls in the 20th and 21st centuries.">
+
+    <style>
+        :root {
+            --navy: #172b3a;
+            --blue: #315b70;
+            --accent: #a77c48;
+            --background: #f6f5f1;
+            --surface: #ffffff;
+            --text: #27343c;
+            --muted: #68747b;
+            --border: #e3e2dc;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .topbar {
+            background: var(--navy);
+            color: white;
+            padding: 18px 6%;
+        }
+
+        .topbar-inner {
+            max-width: 1200px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .brand {
+            font-size: 15px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .topbar-label {
+            font-size: 11px;
+            letter-spacing: 2px;
+            color: #bdcbd1;
+        }
+
+        .hero {
+            background: var(--navy);
+            color: white;
+            padding: 85px 6% 95px;
+        }
+
+        .hero-inner {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .eyebrow {
+            color: #d4b58c;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            max-width: 850px;
+            font-family: Georgia, serif;
+            font-size: clamp(36px, 5vw, 58px);
+            font-weight: normal;
+            line-height: 1.15;
+            margin: 0 0 25px;
+        }
+
+        .hero-description {
+            max-width: 700px;
+            color: #d5dfe3;
+            font-size: 17px;
+        }
+
+        .hero-link {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 20px;
+            border: 1px solid #d4b58c;
+            color: white;
+            font-size: 13px;
+            letter-spacing: 0.5px;
+        }
+
+        .hero-link:hover {
+            background: #d4b58c;
+            color: var(--navy);
+        }
+
+        main {
+            max-width: 1200px;
+            margin: auto;
+            padding: 65px 6%;
+        }
+
+        section {
+            margin-bottom: 75px;
+        }
+
+        .section-label {
+            color: var(--accent);
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        h2 {
+            font-family: Georgia, serif;
+            font-weight: normal;
+            font-size: 32px;
+            color: var(--navy);
+            margin: 8px 0 12px;
+        }
+
+        .section-description {
+            max-width: 700px;
+            color: var(--muted);
+            margin-bottom: 30px;
+        }
+
+        .database-panel {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 30px;
+        }
+
+        .database-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .database-header h3 {
+            font-family: Georgia, serif;
+            font-size: 22px;
+            font-weight: normal;
+            margin: 0;
+        }
+
+        .status {
+            color: #55735c;
+            font-size: 11px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .table-placeholder {
+            min-height: 180px;
+            border: 1px dashed #c9c8c0;
+            background: #fafaf8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 25px;
+            color: var(--muted);
+        }
+
+        .table-placeholder p {
+            max-width: 450px;
+        }
+
+        .explore-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .explore-card {
+            display: block;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 25px;
+            min-height: 170px;
+            transition: border-color 0.2s, transform 0.2s;
+        }
+
+        .explore-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .card-number {
+            color: var(--accent);
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        .explore-card h3 {
+            font-family: Georgia, serif;
+            font-size: 21px;
+            font-weight: normal;
+            color: var(--navy);
+            margin: 15px 0 8px;
+        }
+
+        .explore-card p {
+            color: var(--muted);
+            font-size: 13px;
+            margin: 0;
+        }
+
+        .about-panel {
+            background: #eae9e2;
+            padding: 35px;
+        }
+
+        .about-panel p {
+            max-width: 800px;
+            color: #526069;
+        }
+
+        footer {
+            background: var(--navy);
+            color: #d5dfe3;
+            padding: 35px 6%;
+            font-size: 12px;
+        }
+
+        .footer-inner {
+            max-width: 1200px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        footer a {
+            color: white;
+            text-decoration: underline;
+        }
+
+        @media (max-width: 750px) {
+            .explore-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero {
+                padding-top: 60px;
+                padding-bottom: 65px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .explore-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .database-panel {
+                padding: 18px;
+            }
+
+            .about-panel {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="topbar">
+        <div class="topbar-inner">
+            <div class="brand">DSS EXHIBITIONS</div>
+            <div class="topbar-label">OPEN RESEARCH DATABASE</div>
+        </div>
+    </header>
+
+    <div class="hero">
+        <div class="hero-inner">
+            <div class="eyebrow">Digital Research Project</div>
+
+            <h1>
+                A Database of Dead Sea Scrolls
+                Exhibitions in the 20th and 21st Centuries
+            </h1>
+
+            <p class="hero-description">
+                Exploring the exhibition history of the Dead Sea Scrolls
+                through museums, institutions, manuscripts and audiences
+                across the world.
+            </p>
+
+            <a class="hero-link" href="#database">
+                EXPLORE THE DATABASE ↓
+            </a>
+        </div>
+    </div>
+
+    <main>
+
+        <section id="database">
+            <div class="section-label">01 — Research data</div>
+
+            <h2>Explore the database</h2>
+
+            <p class="section-description">
+                Browse the documented exhibitions of the Dead Sea Scrolls.
+                Search, filter and explore the records in the research
+                database.
+            </p>
+
+            <div class="database-panel">
+                <div class="database-header">
+                    <h3>Exhibition records</h3>
+                    <span class="status">Open research data</span>
+                </div>
+
+                <div class="table-placeholder">
+                    <p>
+                        The interactive database explorer will be
+                        displayed here.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="visualizations">
+            <div class="section-label">02 — Explore further</div>
+
+            <h2>Visualizations</h2>
+
+            <p class="section-description">
+                Explore different aspects of the exhibition history
+                through interactive visualizations.
+            </p>
+
+            <div class="explore-grid">
+
+                <a class="explore-card" href="visualizations/map/">
+                    <span class="card-number">01 / GEOGRAPHY</span>
+                    <h3>Exhibition Map</h3>
+                    <p>
+                        Explore the geographical distribution
+                        of exhibitions around the world.
+                    </p>
+                </a>
+
+                <a class="explore-card" href="visualizations/timeline/">
+                    <span class="card-number">02 / CHRONOLOGY</span>
+                    <h3>Timeline</h3>
+                    <p>
+                        Trace the exhibition history
+                        across the twentieth and twenty-first centuries.
+                    </p>
+                </a>
+
+                <a class="explore-card" href="visualizations/statistics/">
+                    <span class="card-number">03 / QUANTITATIVE</span>
+                    <h3>Statistics</h3>
+                    <p>
+                        Examine patterns, frequencies
+                        and quantitative aspects of the data.
+                    </p>
+                </a>
+
+                <a class="explore-card" href="visualizations/manuscripts/">
+                    <span class="card-number">04 / MATERIAL CULTURE</span>
+                    <h3>Manuscripts</h3>
+                    <p>
+                        Investigate the manuscripts and fragments
+                        represented in exhibitions.
+                    </p>
+                </a>
+
+                <a class="explore-card" href="visualizations/networks/">
+                    <span class="card-number">05 / CONNECTIONS</span>
+                    <h3>Networks</h3>
+                    <p>
+                        Explore connections between institutions,
+                        exhibitions and other actors.
+                    </p>
+                </a>
+
+            </div>
+        </section>
+
+        <section id="about">
+            <div class="section-label">03 — About the project</div>
+
+            <div class="about-panel">
+                <h2>About the database</h2>
+
+                <p>
+                    This project documents exhibitions of the Dead Sea
+                    Scrolls in the twentieth and twenty-first centuries.
+                    It examines how the manuscripts have been presented
+                    to audiences in different geographical, institutional
+                    and historical contexts.
+                </p>
+
+                <p>
+                    The database is an ongoing research resource.
+                    Its records and documentation are made available
+                    for further research and exploration.
+                </p>
+
+                <p>
+                    The dataset is published through DataverseNO.
+                </p>
+
+                <a href="https://doi.org/10.18710/SY6PV2"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    View the research dataset in DataverseNO →
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="footer-inner">
+            <span>
+                A Database of Dead Sea Scrolls Exhibitions
+            </span>
+
+            <span>
+                Research data:
+                <a href="https://doi.org/10.18710/SY6PV2">
+                    DataverseNO
+                </a>
+            </span>
+        </div>
+    </footer>
+
+</body>
+</html>
