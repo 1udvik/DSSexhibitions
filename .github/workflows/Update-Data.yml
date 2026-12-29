@@ -9,7 +9,7 @@ permissions:
 
 jobs:
   download:
-    name: Download latest Dataverse dataset
+    name: Download and process research data
     runs-on: ubuntu-latest
 
     steps:
@@ -24,16 +24,19 @@ jobs:
       - name: Download Excel file from Dataverse
         run: python Scripts/Download_Data.py
 
+      - name: Process working CSV data
+        run: python scripts/Process_Data.py
+
       - name: Commit updated data
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add data/source/
+          git add data/source/ data/processed/
 
           if git diff --cached --quiet; then
-            echo "No changes in Dataverse data."
+            echo "No changes in data."
           else
-            git commit -m "Update dataset from Dataverse"
+            git commit -m "Update and process research data"
             git push
           fi
