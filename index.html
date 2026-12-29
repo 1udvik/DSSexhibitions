@@ -8,7 +8,7 @@
     <title>Dead Sea Scrolls Exhibitions | Research Database</title>
 
     <meta name="description" content="An open-access research database documenting exhibitions of the Dead Sea Scrolls in the 20th and 21st centuries.">
-
+    <link rel="stylesheet" href="assets/css/table.css">
     <style>
         :root {
             --navy: #172b3a;
@@ -338,12 +338,9 @@
                     <span class="status">Open research data</span>
                 </div>
 
-                <div class="table-placeholder">
-                    <p>
-                        The interactive database explorer will be
-                        displayed here.
-                    </p>
-                </div>
+                <div id="database-table">
+    <p>Loading research data...</p>
+</div>
             </div>
         </section>
 
@@ -455,6 +452,10 @@
             </span>
         </div>
     </footer>
+<script type="module">
+    import { initializeTable } from "./assets/js/table.js";
 
+    initializeTable();
+</script>
 </body>
 </html>
