@@ -68,11 +68,11 @@ function renderTableInterface() {
             </label>
 
             <select id="rows-per-page">
-            <option value="5" selected>5</option>
-            <option value="10">10</option>
-            <option value="25">25</option>
-            <option value="50">50</option>
-            <option value="100">100</option>
+                <option value="5" selected>5</option>
+                <option value="10">10</option>
+                <option value="25">25</option>
+                <option value="50">50</option>
+                <option value="100">100</option>
             </select>
 
         </div>
@@ -87,17 +87,6 @@ function renderTableInterface() {
         <div id="table-information"></div>
 
         <div id="table-pagination"></div>
-
-        <div class="database-download">
-    <a
-        href="https://doi.org/10.18710/SY6PV2"
-        target="_blank"
-        rel="noopener noreferrer"
-    >
-        View dataset in Dataverse
-    </a>
-    <div id="table-information"></div>
-</div>
     `;
 
     createHeaders();
@@ -294,6 +283,7 @@ function renderRows() {
     );
 
     const start = (currentPage - 1) * rowsPerPage;
+
     const pageRecords = filteredRecords.slice(
         start,
         start + rowsPerPage
@@ -308,20 +298,19 @@ function renderRows() {
     `).join("");
 
     document.getElementById("table-information").innerHTML = `
-    <span>
-        Showing ${filteredRecords.length === 0 ? 0 : start + 1}–${Math.min(start + rowsPerPage, filteredRecords.length)} of ${filteredRecords.length} records (total: ${allRecords.length})
-    </span>
+        <span>
+            Showing ${filteredRecords.length === 0 ? 0 : start + 1}–${Math.min(start + rowsPerPage, filteredRecords.length)} of ${filteredRecords.length} records (total: ${allRecords.length})
+        </span>
 
-    <a
-        class="database-download"
-        href="https://doi.org/10.18710/SY6PV2"
-        target="_blank"
-        rel="noopener noreferrer"
-    >
-        View dataset in DataverseNO →
-    </a>
-`;
-`;
+        <a
+            class="database-download"
+            href="https://doi.org/10.18710/SY6PV2"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+            View dataset in DataverseNO →
+        </a>
+    `;
 
     renderPagination();
 }
