@@ -183,3 +183,35 @@
     min-width: 1100px;
     max-width: none;
 }
+
+
+/* Database Download Button */
+.database-download {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 25px;
+}
+
+.database-download a {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 11px 17px;
+    border: 1px solid #a77c48;
+    color: #27343c;
+    background: #fff;
+    font-size: 12px;
+    letter-spacing: 0.3px;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.database-download a:hover {
+    background: #172b3a;
+    border-color: #172b3a;
+    color: #fff;
+}
+
+.database-download span {
+    font-size: 16px;
+}
