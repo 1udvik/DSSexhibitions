@@ -8,7 +8,7 @@
     <title>Dead Sea Scrolls Exhibitions | Research Database</title>
 
     <meta name="description" content="An open-access research database documenting exhibitions of the Dead Sea Scrolls in the 20th and 21st centuries.">
-    <link rel="stylesheet" href="assets/css/table.css">
+    <link rel="stylesheet" href="Assets/CSS/Table.css">
     <style>
         :root {
             --navy: #172b3a;
@@ -147,10 +147,20 @@
         }
 
         .database-panel {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            padding: 30px;
-        }
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 30px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow: hidden;
+}
+
+#database-table {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
 
         .database-header {
             display: flex;
