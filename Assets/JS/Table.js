@@ -307,8 +307,20 @@ function renderRows() {
         </tr>
     `).join("");
 
-    document.getElementById("table-information").textContent =
-        `Showing ${filteredRecords.length === 0 ? 0 : start + 1}–${Math.min(start + rowsPerPage, filteredRecords.length)} of ${filteredRecords.length} records (total: ${allRecords.length})`;
+    document.getElementById("table-information").innerHTML = `
+    <span>
+        Showing ${filteredRecords.length === 0 ? 0 : start + 1}–${Math.min(start + rowsPerPage, filteredRecords.length)} of ${filteredRecords.length} records (total: ${allRecords.length})
+    </span>
+
+    <a
+        class="database-download"
+        href="https://doi.org/10.18710/SY6PV2"
+        target="_blank"
+        rel="noopener noreferrer"
+    >
+        View dataset in DataverseNO →
+    </a>
+`;
 
     renderPagination();
 }
