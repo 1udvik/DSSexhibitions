@@ -2,6 +2,7 @@
 /* =========================================
    Interactive Research Database
    ========================================= */
+
 * {
     box-sizing: border-box;
 }
@@ -47,6 +48,14 @@
     gap: 10px;
 }
 
+/* Table container */
+
+#database-table {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+
 .table-scroll {
     display: block;
     width: 100%;
@@ -58,6 +67,8 @@
     background: #fff;
     -webkit-overflow-scrolling: touch;
 }
+
+/* Table */
 
 #exhibitions-table {
     width: max-content;
@@ -94,6 +105,8 @@
     background: #f1f0e9;
 }
 
+/* Sorting */
+
 .sort-button {
     border: none;
     background: transparent;
@@ -111,6 +124,8 @@
 .sort-indicator {
     color: #a77c48;
 }
+
+/* Record information and Dataverse link */
 
 #table-information {
     display: flex;
@@ -136,6 +151,8 @@
 #table-information .database-download:hover {
     color: #68747b;
 }
+
+/* Pagination */
 
 #table-pagination {
     display: flex;
@@ -164,6 +181,8 @@
     cursor: not-allowed;
 }
 
+/* Mobile */
+
 @media (max-width: 600px) {
     .table-controls {
         align-items: stretch;
@@ -178,30 +197,3 @@
         flex-wrap: wrap;
     }
 }
-
-
-/* Prevent database table from overflowing its container */
-
-#database-table {
-    width: 100%;
-    max-width: 100%;
-    min-width: 0;
-}
-
-.table-scroll {
-    display: block;
-    width: 100%;
-    max-width: 100%;
-    min-width: 0;
-    overflow-x: auto;
-    overflow-y: hidden;
-}
-
-#exhibitions-table {
-    width: max-content;
-    min-width: 1100px;
-    max-width: none;
-}
-
-
-
