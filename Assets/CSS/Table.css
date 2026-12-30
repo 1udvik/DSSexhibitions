@@ -113,14 +113,28 @@
 }
 
 #table-information {
-    margin-top: 15px;
-    color: #68747b;
-    font-size: 12px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 10px
+    gap: 12px;
+    margin-top: 15px;
+    color: #68747b;
+    font-size: 12px;
+}
+
+#table-information .database-download {
+    color: #B4BEC9;
+    font-size: 12px;
+    text-decoration: none;
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+}
+
+#table-information .database-download:hover {
+    color: #68747b;
 }
 
 #table-pagination {
@@ -190,31 +204,4 @@
 }
 
 
-/* Database Download Button */
-.database-download {
-    margin-left: auto;
-    text-align: right;
-    display: inline;
-}
 
-.database-download a,
-#table-information a.database-download {
-    display: inline !important;
-    padding: 0 !important;
-    margin: 0 !important;
-    border: none !important;
-    border-radius: 0 !important;
-    background: none !important;
-    box-shadow: none !important;
-    color: #B4BEC9 !important;
-    font-size: 12px;
-    font-weight: normal;
-    text-decoration: none !important;
-    letter-spacing: normal;
-}
-
-.database-download a:hover,
-#table-information a.database-download:hover {
-    background: none !important;
-    color: #68747b !important;
-}
