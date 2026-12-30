@@ -15,6 +15,10 @@ OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 # Read CSV and preserve original column names and values
 with open(SOURCE_FILE, "r", encoding="utf-8-sig", newline="") as file:
+    header = file.readline()
+    print("First line:", repr(header))
+
+    file.seek(0)
     reader = csv.DictReader(file, delimiter=";")
     data = list(reader)
 
