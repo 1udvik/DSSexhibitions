@@ -94,9 +94,9 @@ function renderTableInterface() {
         target="_blank"
         rel="noopener noreferrer"
     >
-        <span>↓</span>
         View dataset in Dataverse
     </a>
+    <div id="table-information"></div>
 </div>
     `;
 
