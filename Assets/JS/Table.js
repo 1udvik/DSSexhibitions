@@ -7,7 +7,7 @@ import {
 let allRecords = [];
 let filteredRecords = [];
 let currentPage = 1;
-let rowsPerPage = 25;
+let rowsPerPage = 5;
 let sortColumn = null;
 let sortDirection = "asc";
 let activeFilters = {};
@@ -68,9 +68,11 @@ function renderTableInterface() {
             </label>
 
             <select id="rows-per-page">
-                <option value="25">25</option>
-                <option value="50">50</option>
-                <option value="100">100</option>
+            <option value="5" selected>5</option>
+            <option value="10">10</option>
+            <option value="25">25</option>
+            <option value="50">50</option>
+            <option value="100">100</option>
             </select>
 
         </div>
