@@ -321,6 +321,7 @@ function renderRows() {
         View dataset in DataverseNO →
     </a>
 `;
+`;
 
     renderPagination();
 }
