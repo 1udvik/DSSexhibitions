@@ -87,6 +87,17 @@ function renderTableInterface() {
         <div id="table-information"></div>
 
         <div id="table-pagination"></div>
+
+        <div class="database-download">
+    <a
+        href="https://doi.org/10.18710/SY6PV2"
+        target="_blank"
+        rel="noopener noreferrer"
+    >
+        <span>↓</span>
+        View dataset in Dataverse
+    </a>
+</div>
     `;
 
     createHeaders();
