@@ -2,6 +2,9 @@
 /* =========================================
    Interactive Research Database
    ========================================= */
+* {
+    box-sizing: border-box;
+}
 
 .table-controls {
     display: flex;
@@ -46,7 +49,11 @@
 
 .table-scroll {
     width: 100%;
+    max-width: 100%;
+    min-width: 0;
     overflow-x: auto;
+    overflow-y: visible;
+    box-sizing: border-box;
     border: 1px solid #e3e2dc;
     background: #fff;
 }
