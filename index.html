@@ -19,7 +19,7 @@
 
     <style>
         :root {
-            --navy: ##002333;
+            --navy: #002333;
             --blue: #315b70;
             --accent: #a77c48;
             --background: #f6f5f1;
@@ -48,7 +48,7 @@
 
         /* =========================================
            Main navigation
-           ========================================= */
+        ========================================= */
 
         .site-header {
             width: 100%;
@@ -223,7 +223,7 @@
 
         /* =========================================
            Hero section
-           ========================================= */
+        ========================================= */
 
         .hero {
             background: var(--navy);
@@ -276,7 +276,7 @@
 
         /* =========================================
            Main content
-           ========================================= */
+        ========================================= */
 
         main {
             max-width: 1200px;
@@ -312,7 +312,7 @@
 
         /* =========================================
            Database panel
-           ========================================= */
+        ========================================= */
 
         .database-panel {
             background: var(--surface);
@@ -371,7 +371,7 @@
 
         /* =========================================
            Visualizations
-           ========================================= */
+        ========================================= */
 
         .explore-grid {
             display: grid;
@@ -415,7 +415,7 @@
 
         /* =========================================
            About section
-           ========================================= */
+        ========================================= */
 
         .about-panel {
             background: #eae9e2;
@@ -429,32 +429,101 @@
 
         /* =========================================
            Footer
-           ========================================= */
+        ========================================= */
 
-        footer {
-            background: var(--navy);
-            color: #d5dfe3;
-            padding: 35px 6%;
-            font-size: 12px;
+        .site-footer {
+            background-color: #002333;
+            color: #ffffff;
+            padding: 50px 6%;
+            font-family: "Manrope", sans-serif;
+            font-size: 14px;
         }
 
-        .footer-inner {
-            max-width: 1200px;
-            margin: auto;
+        .site-footer__inner {
             display: flex;
-            justify-content: space-between;
             flex-wrap: wrap;
-            gap: 15px;
+            align-items: flex-start;
+            gap: 200px;
+            max-width: 1200px;
+            margin: 0 auto;
         }
 
-        footer a {
-            color: white;
+        .site-footer__search {
+            flex: 0 0 220px;
+            width: 220px;
+        }
+
+        .site-footer__search input {
+            display: block;
+            box-sizing: border-box;
+            width: 220px;
+            height: 42px;
+            padding: 9px 12px;
+            border: 1px solid #ffffff;
+            border-radius: 0;
+            background: transparent;
+            color: #ffffff;
+            font-family: "Manrope", sans-serif;
+            font-size: 14px;
+        }
+
+        .site-footer__search input::placeholder {
+            color: #b8c1c7;
+        }
+
+        .site-footer__academia {
+            flex: 0 1 450px;
+            min-width: 0;
+        }
+
+        .site-footer__academia h2 {
+            margin: 0 0 16px;
+            color: #ffffff;
+            font-family: "Manrope", sans-serif;
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .site-footer__academia p {
+            margin: 0 0 6px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .site-footer a {
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+        .site-footer a:hover {
             text-decoration: underline;
+        }
+
+        @media (max-width: 900px) {
+            .site-footer__inner {
+                gap: 50px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .site-footer__inner {
+                flex-direction: column;
+                gap: 30px;
+            }
+
+            .site-footer__search {
+                width: 100%;
+                max-width: 320px;
+            }
+
+            .site-footer__search input {
+                width: 100%;
+            }
         }
 
         /* =========================================
            Responsive layout
-           ========================================= */
+        ========================================= */
 
         @media (max-width: 750px) {
             .explore-grid {
@@ -487,7 +556,7 @@
 
     <!-- =========================================
          Main navigation
-         ========================================= -->
+    ========================================= -->
 
     <header class="site-header">
         <div class="site-header__inner">
@@ -563,7 +632,7 @@
 
     <!-- =========================================
          Hero
-         ========================================= -->
+    ========================================= -->
 
     <div class="hero">
         <div class="hero-inner">
@@ -592,7 +661,7 @@
 
     <!-- =========================================
          Main content
-         ========================================= -->
+    ========================================= -->
 
     <main>
 
@@ -740,28 +809,56 @@
 
     <!-- =========================================
          Footer
-         ========================================= -->
+    ========================================= -->
 
-    <footer>
-        <div class="footer-inner">
+    <footer class="site-footer">
+        <div class="site-footer__inner">
 
-            <span>
-                A Database of Dead Sea Scrolls Exhibitions
-            </span>
+            <!-- Search -->
+            <div class="site-footer__search">
+                <form
+                    role="search"
+                    method="get"
+                    action="https://ludvikkjeldsberg.wordpress.com/"
+                >
+                    <input
+                        type="search"
+                        name="s"
+                        placeholder="Search..."
+                        aria-label="Search"
+                    >
+                </form>
+            </div>
 
-            <span>
-                Research data:
-                <a href="https://doi.org/10.18710/SY6PV2">
-                    DataverseNO
-                </a>
-            </span>
+            <!-- Academia -->
+            <div class="site-footer__academia">
+                <h2>Academia</h2>
+
+                <p>
+                    <a href="https://1udvik.github.io/DSSexhibitions/">
+                        A Database of Dead Sea Scrolls Exhibitions in the 20th and 21st Centuries
+                    </a>
+                </p>
+
+                <p>
+                    <a href="https://ludvikkjeldsberg.wordpress.com/resources-for-the-study-of-the-dead-sea-scrolls/">
+                        Resources for the Study of the Dead Sea Scrolls
+                    </a>
+                </p>
+
+                <p>
+                    <a href="https://www.zotero.org/groups/5709915/my_publications">
+                        My Publications
+                    </a>
+                </p>
+            </div>
 
         </div>
     </footer>
 
     <!-- =========================================
          Database JavaScript
-         ========================================= -->
+    ========================================= -->
 
     <script type="module">
         import { initializeTable } from "./Assets/JS/Table.js";
