@@ -143,14 +143,6 @@
             margin-bottom: 0;
         }
 
-        .site-header__menu-heading {
-            display: none;
-        }
-
-        .site-header__menu-close {
-            display: none;
-        }
-
         /* LinkedIn icon in desktop header */
 
         .site-header__linkedin {
@@ -174,32 +166,6 @@
             opacity: 0.65;
         }
 
-        /* LinkedIn icon at the bottom of mobile menu */
-
-        .site-header__menu-social {
-            display: none;
-        }
-
-        .site-header__menu-social a {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 22px;
-            height: 22px;
-            padding: 0;
-        }
-
-        .site-header__menu-social a:hover {
-            background: transparent;
-            opacity: 0.65;
-        }
-
-        .site-header__menu-social svg {
-            width: 20px;
-            height: 20px;
-            fill: currentColor;
-        }
-
         /* Dark mode navigation */
 
         @media (prefers-color-scheme: dark) {
@@ -218,147 +184,6 @@
 
             .site-header__menu a:hover {
                 background-color: #383f46;
-            }
-        }
-
-        /* =========================================
-           Responsive mobile menu
-        ========================================= */
-
-        @media (max-width: 768px) {
-
-            .site-header__inner {
-                min-height: 68px;
-                padding: 0 22px;
-                gap: 15px;
-            }
-
-            .site-header__nav {
-                gap: 0;
-            }
-
-            /* Change Academia to Menu on mobile */
-
-            .site-header__dropdown summary {
-                font-size: 0;
-                font-weight: 600;
-                padding: 12px 0;
-            }
-
-            .site-header__dropdown summary::before {
-                content: "Menu";
-                font-size: 14px;
-            }
-
-            /* Full-screen mobile menu */
-
-            .site-header__dropdown[open] .site-header__menu {
-                display: block;
-                position: fixed;
-                top: 0;
-                right: 0;
-                bottom: 0;
-                left: 0;
-                width: 100%;
-                height: 100vh;
-                height: 100dvh;
-                max-width: none;
-                margin: 0;
-                padding: 85px 32px 40px;
-                border: none;
-                border-radius: 0;
-                box-shadow: none;
-                background: #ffffff;
-                color: #20252a;
-                z-index: 2000;
-                overflow-y: auto;
-            }
-
-            /* Mobile menu heading */
-
-            .site-header__menu-heading {
-                display: block;
-                font-size: 20px;
-                font-weight: 600;
-                line-height: 1.4;
-                margin-bottom: 25px;
-                padding: 0;
-                color: #20252a;
-            }
-
-            /* Mobile close button */
-
-            .site-header__menu-close {
-                display: flex;
-                position: absolute;
-                top: 20px;
-                right: 24px;
-                align-items: center;
-                justify-content: center;
-                width: 40px;
-                height: 40px;
-                padding: 0;
-                border: none;
-                background: transparent;
-                color: #20252a;
-                font-family: Arial, sans-serif;
-                font-size: 34px;
-                line-height: 1;
-                cursor: pointer;
-            }
-
-            .site-header__dropdown[open] .site-header__menu a {
-                display: block;
-                padding: 15px 0;
-                border-bottom: 1px solid #e8e8e8;
-                border-radius: 0;
-            }
-
-            .site-header__dropdown[open] .site-header__menu .menu-title {
-                font-size: 14px;
-                font-weight: 400;
-                line-height: 1.5;
-                margin-bottom: 0;
-            }
-
-            /* LinkedIn icon in mobile menu */
-
-            .site-header__menu-social {
-                display: flex;
-                align-items: center;
-                justify-content: flex-start;
-                padding: 22px 0 12px;
-                margin-top: 12px;
-                border-top: 1px solid #e8e8e8;
-            }
-
-            .site-header__menu-social a {
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                width: 22px;
-                height: 22px;
-                padding: 0;
-                border: none;
-                background: transparent;
-            }
-
-            /* Hide desktop LinkedIn icon on mobile */
-
-            .site-header__nav > .site-header__linkedin {
-                display: none;
-            }
-        }
-
-        @media (max-width: 360px) {
-            .site-header__inner {
-                padding: 0 16px;
-                gap: 10px;
-            }
-
-            .site-header__dropdown[open] .site-header__menu {
-                padding-left: 24px;
-                padding-right: 24px;
             }
         }
 
@@ -640,18 +465,6 @@
                 padding: 25px;
             }
         }
-
-        @media (min-width: 769px) {
-            .site-header__menu-heading,
-            .site-header__menu-close,
-            .site-header__menu-social {
-                display: none !important;
-            }
-
-            .site-header__dropdown summary {
-                cursor: pointer;
-            }
-        }
     </style>
 </head>
 
@@ -677,17 +490,6 @@
 
                     <div class="site-header__menu">
 
-                        <button class="site-header__menu-close"
-                                type="button"
-                                aria-label="Close menu"
-                                onclick="this.closest('details').open = false">
-                            &times;
-                        </button>
-
-                        <div class="site-header__menu-heading">
-                            Academia
-                        </div>
-
                         <a href="https://1udvik.github.io/DSSexhibitions/">
                             <span class="menu-title">
                                 A Database of Dead Sea Scrolls Exhibitions in the 20th and 21st Centuries
@@ -704,25 +506,11 @@
                             <span class="menu-title">My Publications</span>
                         </a>
 
-                        <!-- LinkedIn: mobile only -->
-                        <div class="site-header__menu-social">
-                            <a href="https://www.linkedin.com/in/ludvikkjeldsberg/"
-                               target="_blank"
-                               rel="noopener noreferrer"
-                               aria-label="LinkedIn">
-
-                                <svg viewBox="0 0 24 24" aria-hidden="true">
-                                    <path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM8 18H5V9h3v9ZM6.5 7.73a1.74 1.74 0 1 1 0-3.48 1.74 1.74 0 0 1 0 3.48ZM19 18h-3v-4.5c0-1.08-.02-2.47-1.5-2.47-1.5 0-1.73 1.17-1.73 2.39V18h-3V9h2.88v1.23h.04c.4-.76 1.38-1.56 2.84-1.56 3.04 0 3.6 2 3.6 4.6V18Z"/>
-                                </svg>
-
-                            </a>
-                        </div>
-
                     </div>
 
                 </details>
 
-                <!-- LinkedIn: desktop only -->
+                <!-- LinkedIn -->
                 <a class="site-header__linkedin"
                    href="https://www.linkedin.com/in/ludvikkjeldsberg/"
                    target="_blank"
