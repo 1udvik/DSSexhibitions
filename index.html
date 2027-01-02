@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -85,7 +86,7 @@
         .site-header__nav {
             display: flex;
             align-items: center;
-            gap: 30px;
+            gap: 24px;
         }
 
         .site-header__dropdown {
@@ -124,7 +125,7 @@
 
         .site-header__menu a {
             display: block;
-            padding: 13px 14px;
+            padding: 11px 14px;
             color: inherit;
             text-decoration: none;
             border-radius: 3px;
@@ -149,38 +150,7 @@
             color: inherit;
         }
 
-        /* LinkedIn icon at the bottom of the Academia menu */
-
-        .site-header__menu-social {
-            display: flex;
-            align-items: center;
-            justify-content: flex-start;
-            padding: 22px 14px 12px;
-            margin-top: 12px;
-            border-top: 1px solid #e8e8e8;
-        }
-
-        .site-header__menu-social a {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 22px;
-            height: 22px;
-            padding: 0;
-        }
-
-        .site-header__menu-social a:hover {
-            background: transparent;
-            opacity: 0.65;
-        }
-
-        .site-header__menu-social svg {
-            width: 20px;
-            height: 20px;
-            fill: currentColor;
-        }
-
-        /* LinkedIn icon in the desktop header */
+        /* LinkedIn icon in desktop header */
 
         .site-header__linkedin {
             display: flex;
@@ -203,9 +173,30 @@
             opacity: 0.65;
         }
 
-        .site-header__menu-close,
-        .site-header__mobile-linkedin {
+        /* LinkedIn icon at the bottom of mobile menu */
+
+        .site-header__menu-social {
             display: none;
+        }
+
+        .site-header__menu-social a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 22px;
+            height: 22px;
+            padding: 0;
+        }
+
+        .site-header__menu-social a:hover {
+            background: transparent;
+            opacity: 0.65;
+        }
+
+        .site-header__menu-social svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
         }
 
         /* Dark mode navigation */
@@ -245,6 +236,8 @@
                 gap: 0;
             }
 
+            /* Change Academia to Menu on mobile */
+
             .site-header__dropdown summary {
                 font-size: 0;
                 font-weight: 600;
@@ -255,6 +248,8 @@
                 content: "Menu";
                 font-size: 14px;
             }
+
+            /* Full-screen mobile menu */
 
             .site-header__dropdown[open] .site-header__menu {
                 display: block;
@@ -280,7 +275,7 @@
 
             .site-header__dropdown[open] .site-header__menu a {
                 display: block;
-                padding: 20px 0;
+                padding: 15px 0;
                 border-bottom: 1px solid #e8e8e8;
                 border-radius: 0;
             }
@@ -292,24 +287,10 @@
                 margin-bottom: 0;
             }
 
-            .site-header__menu-close {
-                display: block;
-                position: absolute;
-                top: 24px;
-                right: 24px;
-                background: transparent;
-                border: none;
-                color: #20252a;
-                font-family: "Manrope", sans-serif;
-                font-size: 14px;
-                cursor: pointer;
-                padding: 10px;
-            }
-
-            /* LinkedIn icon inside the mobile menu */
+            /* LinkedIn icon in mobile menu */
 
             .site-header__menu-social {
-                display: flex !important;
+                display: flex;
                 align-items: center;
                 justify-content: flex-start;
                 padding: 22px 0 12px;
@@ -318,21 +299,14 @@
             }
 
             .site-header__menu-social a {
-                display: flex !important;
+                display: flex;
                 align-items: center;
                 justify-content: center;
                 width: 22px;
                 height: 22px;
-                padding: 0 !important;
-                border: 0 !important;
-                background: transparent !important;
-            }
-
-            .site-header__menu-social svg {
-                display: block;
-                width: 20px;
-                height: 20px;
-                fill: currentColor;
+                padding: 0;
+                border: none;
+                background: transparent;
             }
 
             /* Hide desktop LinkedIn icon on mobile */
@@ -343,7 +317,6 @@
         }
 
         @media (max-width: 360px) {
-
             .site-header__inner {
                 padding: 0 16px;
                 gap: 10px;
@@ -610,7 +583,6 @@
         ========================================= */
 
         @media (max-width: 750px) {
-
             .explore-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
@@ -622,7 +594,6 @@
         }
 
         @media (max-width: 480px) {
-
             .explore-grid {
                 grid-template-columns: 1fr;
             }
@@ -655,18 +626,14 @@
             <nav class="site-header__nav" aria-label="Main navigation">
 
                 <details class="site-header__dropdown">
+
                     <summary>Academia</summary>
 
                     <div class="site-header__menu">
 
-                        <button
-                            class="site-header__menu-close"
-                            type="button"
-                            onclick="this.closest('details').removeAttribute('open')">
-                            Close ×
-                        </button>
-
-                        <div class="site-header__menu-heading">Academia</div>
+                        <div class="site-header__menu-heading">
+                            Academia
+                        </div>
 
                         <a href="https://1udvik.github.io/DSSexhibitions/">
                             <span class="menu-title">
@@ -681,39 +648,33 @@
                         </a>
 
                         <a href="https://www.zotero.org/groups/5709915/my_publications">
-                            <span class="menu-title">My Publications</span>
+                            <span class="menu-title">
+                                My Publications
+                            </span>
                         </a>
 
-                        <!-- LinkedIn icon in mobile menu -->
+                        <!-- LinkedIn: mobile menu -->
 
                         <div class="site-header__menu-social">
+
                             <a href="https://www.linkedin.com/in/ludvikkjeldsberg/"
                                target="_blank"
                                rel="noopener noreferrer"
                                aria-label="LinkedIn">
 
-                                <svg viewBox="0 0 24 24"
-                                     xmlns="http://www.w3.org/2000/svg"
-                                     aria-hidden="true"
-                                     focusable="false">
-
-                                    <path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96
-                                    c0 .84.69 1.52 1.55 1.52h16.9c.86 0
-                                    1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM8
-                                    18H5V9h3v9ZM6.5 7.73a1.74 1.74 0 1 1
-                                    0-3.48 1.74 1.74 0 0 1 0 3.48ZM19
-                                    18h-3v-4.5c0-1.08-.02-2.47-1.5-2.47
-                                    -1.5 0-1.73 1.17-1.73 2.39V18h-3V9h2.88v1.23h.04
-                                    c.4-.76 1.38-1.56 2.84-1.56 3.04 0 3.6 2
-                                    3.6 4.6V18Z"/>
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM8 18H5V9h3v9ZM6.5 7.73a1.74 1.74 0 1 1 0-3.48 1.74 1.74 0 0 1 0 3.48ZM19 18h-3v-4.5c0-1.08-.02-2.47-1.5-2.47-1.5 0-1.73 1.17-1.73 2.39V18h-3V9h2.88v1.23h.04c.4-.76 1.38-1.56 2.84-1.56 3.04 0 3.6 2 3.6 4.6V18Z"/>
                                 </svg>
+
                             </a>
+
                         </div>
 
                     </div>
+
                 </details>
 
-                <!-- LinkedIn icon in desktop header -->
+                <!-- LinkedIn: desktop header -->
 
                 <a class="site-header__linkedin"
                    href="https://www.linkedin.com/in/ludvikkjeldsberg/"
@@ -721,24 +682,14 @@
                    rel="noopener noreferrer"
                    aria-label="LinkedIn">
 
-                    <svg viewBox="0 0 24 24"
-                         xmlns="http://www.w3.org/2000/svg"
-                         aria-hidden="true"
-                         focusable="false">
-
-                        <path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96
-                        c0 .84.69 1.52 1.55 1.52h16.9c.86 0
-                        1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM8
-                        18H5V9h3v9ZM6.5 7.73a1.74 1.74 0 1 1
-                        0-3.48 1.74 1.74 0 0 1 0 3.48ZM19
-                        18h-3v-4.5c0-1.08-.02-2.47-1.5-2.47
-                        -1.5 0-1.73 1.17-1.73 2.39V18h-3V9h2.88v1.23h.04
-                        c.4-.76 1.38-1.56 2.84-1.56 3.04 0 3.6 2
-                        3.6 4.6V18Z"/>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM8 18H5V9h3v9ZM6.5 7.73a1.74 1.74 0 1 1 0-3.48 1.74 1.74 0 0 1 0 3.48ZM19 18h-3v-4.5c0-1.08-.02-2.47-1.5-2.47-1.5 0-1.73 1.17-1.73 2.39V18h-3V9h2.88v1.23h.04c.4-.76 1.38-1.56 2.84-1.56 3.04 0 3.6 2 3.6 4.6V18Z"/>
                     </svg>
+
                 </a>
 
             </nav>
+
         </div>
     </header>
 
@@ -777,8 +728,6 @@
 
     <main>
 
-        <!-- Database -->
-
         <section id="database">
 
             <div class="section-label">
@@ -807,6 +756,7 @@
                 </div>
 
             </div>
+
         </section>
 
         <!-- Visualizations -->
@@ -874,6 +824,7 @@
                 </a>
 
             </div>
+
         </section>
 
         <!-- About -->
@@ -915,6 +866,7 @@
                 </a>
 
             </div>
+
         </section>
 
     </main>
@@ -924,9 +876,11 @@
     ========================================= -->
 
     <footer class="site-footer">
+
         <div class="site-footer__inner">
 
             <div class="site-footer__academia">
+
                 <h2>Academia</h2>
 
                 <p>
@@ -946,9 +900,11 @@
                         My Publications
                     </a>
                 </p>
+
             </div>
 
         </div>
+
     </footer>
 
     <!-- =========================================
