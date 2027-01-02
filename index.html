@@ -144,10 +144,7 @@
         }
 
         .site-header__menu-heading {
-            padding: 13px 14px 8px;
-            font-size: 13px;
-            font-weight: 700;
-            color: inherit;
+            display: none;
         }
 
         .site-header__menu-close {
@@ -177,7 +174,7 @@
             opacity: 0.65;
         }
 
-        /* LinkedIn icon in mobile menu */
+        /* LinkedIn icon at the bottom of mobile menu */
 
         .site-header__menu-social {
             display: none;
@@ -267,7 +264,7 @@
                 height: 100dvh;
                 max-width: none;
                 margin: 0;
-                padding: 90px 32px 40px;
+                padding: 85px 32px 40px;
                 border: none;
                 border-radius: 0;
                 box-shadow: none;
@@ -275,6 +272,39 @@
                 color: #20252a;
                 z-index: 2000;
                 overflow-y: auto;
+            }
+
+            /* Mobile menu heading */
+
+            .site-header__menu-heading {
+                display: block;
+                font-size: 20px;
+                font-weight: 600;
+                line-height: 1.4;
+                margin-bottom: 25px;
+                padding: 0;
+                color: #20252a;
+            }
+
+            /* Mobile close button */
+
+            .site-header__menu-close {
+                display: flex;
+                position: absolute;
+                top: 20px;
+                right: 24px;
+                align-items: center;
+                justify-content: center;
+                width: 40px;
+                height: 40px;
+                padding: 0;
+                border: none;
+                background: transparent;
+                color: #20252a;
+                font-family: Arial, sans-serif;
+                font-size: 34px;
+                line-height: 1;
+                cursor: pointer;
             }
 
             .site-header__dropdown[open] .site-header__menu a {
@@ -289,36 +319,6 @@
                 font-weight: 400;
                 line-height: 1.5;
                 margin-bottom: 0;
-            }
-
-            /* Academia heading in mobile menu */
-
-            .site-header__menu-heading {
-                display: block;
-                padding: 0 0 12px;
-                font-size: 14px;
-                font-weight: 600;
-            }
-
-            /* Close icon on mobile */
-
-            .site-header__menu-close {
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                position: absolute;
-                top: 22px;
-                right: 22px;
-                width: 42px;
-                height: 42px;
-                padding: 0;
-                border: none;
-                background: transparent;
-                color: #20252a;
-                font-family: Arial, sans-serif;
-                font-size: 34px;
-                line-height: 1;
-                cursor: pointer;
             }
 
             /* LinkedIn icon in mobile menu */
@@ -359,15 +359,6 @@
             .site-header__dropdown[open] .site-header__menu {
                 padding-left: 24px;
                 padding-right: 24px;
-            }
-        }
-
-        /* Hide menu heading and mobile LinkedIn on desktop */
-
-        @media (min-width: 769px) {
-            .site-header__menu-heading,
-            .site-header__menu-social {
-                display: none !important;
             }
         }
 
@@ -649,6 +640,18 @@
                 padding: 25px;
             }
         }
+
+        @media (min-width: 769px) {
+            .site-header__menu-heading,
+            .site-header__menu-close,
+            .site-header__menu-social {
+                display: none !important;
+            }
+
+            .site-header__dropdown summary {
+                cursor: pointer;
+            }
+        }
     </style>
 </head>
 
@@ -677,8 +680,8 @@
                         <button class="site-header__menu-close"
                                 type="button"
                                 aria-label="Close menu"
-                                onclick="this.closest('details').removeAttribute('open')">
-                            <span aria-hidden="true">&times;</span>
+                                onclick="this.closest('details').open = false">
+                            &times;
                         </button>
 
                         <div class="site-header__menu-heading">
@@ -698,15 +701,11 @@
                         </a>
 
                         <a href="https://www.zotero.org/groups/5709915/my_publications">
-                            <span class="menu-title">
-                                My Publications
-                            </span>
+                            <span class="menu-title">My Publications</span>
                         </a>
 
                         <!-- LinkedIn: mobile only -->
-
                         <div class="site-header__menu-social">
-
                             <a href="https://www.linkedin.com/in/ludvikkjeldsberg/"
                                target="_blank"
                                rel="noopener noreferrer"
@@ -717,7 +716,6 @@
                                 </svg>
 
                             </a>
-
                         </div>
 
                     </div>
@@ -725,7 +723,6 @@
                 </details>
 
                 <!-- LinkedIn: desktop only -->
-
                 <a class="site-header__linkedin"
                    href="https://www.linkedin.com/in/ludvikkjeldsberg/"
                    target="_blank"
@@ -960,18 +957,6 @@
     <!-- =========================================
          Database JavaScript
     ========================================= -->
-
-    <script>
-        // Explicitly toggle the Academia dropdown.
-        document.querySelectorAll(".site-header__dropdown").forEach((dropdown) => {
-            const summary = dropdown.querySelector("summary");
-
-            summary.addEventListener("click", (event) => {
-                event.preventDefault();
-                dropdown.open = !dropdown.open;
-            });
-        });
-    </script>
 
     <script type="module">
         import { initializeTable } from "./Assets/JS/Table.js";
