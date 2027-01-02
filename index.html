@@ -185,29 +185,94 @@
                 background-color: #383f46;
             }
         }
+        
+/* =========================================
+              MENU ON MOBILE
+========================================= */
 
-        /* Mobile navigation */
+@media (max-width: 768px) {
 
-        @media (max-width: 600px) {
-            .site-header__inner {
-                min-height: 68px;
-                padding: 0 18px;
-                gap: 15px;
-            }
+    .site-header__inner {
+        min-height: 68px;
+        padding: 0 22px;
+    }
 
-            .site-header__brand {
-                font-size: 14px;
-            }
+    .site-header__nav {
+        gap: 0;
+    }
 
-            .site-header__nav {
-                gap: 18px;
-            }
+    .site-header__dropdown summary {
+        font-size: 14px;
+        font-weight: 600;
+    }
 
-            .site-header__menu {
-                width: min(300px, calc(100vw - 36px));
-                right: -35px;
-            }
-        }
+    /* Change Academia to Menu on mobile */
+    .site-header__dropdown summary {
+        font-size: 0;
+    }
+
+    .site-header__dropdown summary::before {
+        content: "Menu";
+        font-size: 14px;
+    }
+
+    /* Full-screen overlay */
+    .site-header__dropdown[open] .site-header__menu {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100vh;
+        height: 100dvh;
+        max-width: none;
+        margin: 0;
+        padding: 90px 32px 40px;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+        background: #ffffff;
+        color: #20252a;
+        z-index: 2000;
+        overflow-y: auto;
+    }
+
+    .site-header__dropdown[open] .site-header__menu a {
+        padding: 20px 0;
+        border-bottom: 1px solid #e8e8e8;
+        border-radius: 0;
+    }
+
+    .site-header__dropdown[open] .site-header__menu .menu-title {
+        font-size: 17px;
+        margin-bottom: 6px;
+    }
+
+    .site-header__dropdown[open] .site-header__menu .menu-description {
+        font-size: 13px;
+    }
+
+    .site-header__menu-close {
+        position: absolute;
+        top: 24px;
+        right: 24px;
+        background: transparent;
+        border: none;
+        color: #20252a;
+        font-family: "Manrope", sans-serif;
+        font-size: 14px;
+        cursor: pointer;
+        padding: 10px;
+    }
+
+    .site-header__linkedin {
+        display: none;
+    }
+}
+
+@media (min-width: 769px) {
+    .site-header__menu-close {
+        display: none;
+    }
+}
 
         /* =========================================
            Hero section
@@ -506,6 +571,58 @@
 
             <nav class="site-header__nav" aria-label="Main navigation">
                 <details class="site-header__dropdown">
+
+    <summary>Academia</summary>
+
+    <div class="site-header__menu">
+
+        <button
+            class="site-header__menu-close"
+            type="button"
+            onclick="this.closest('details').removeAttribute('open')">
+            Close ×
+        </button>
+
+        <a href="https://1udvik.github.io/DSSexhibitions/">
+            <span class="menu-title">
+                DSS Exhibitions Database
+            </span>
+            <span class="menu-description">
+                An open research database documenting exhibitions
+                of the Dead Sea Scrolls in the 20th and 21st centuries.
+            </span>
+        </a>
+
+        <a href="https://ludvikkjeldsberg.wordpress.com/resources-for-the-study-of-the-dead-sea-scrolls/">
+            <span class="menu-title">
+                Resources
+            </span>
+            <span class="menu-description">
+                Resources for the study of the Dead Sea Scrolls.
+            </span>
+        </a>
+
+        <a href="https://www.zotero.org/groups/5709915/my_publications">
+            <span class="menu-title">
+                Publications
+            </span>
+            <span class="menu-description">
+                Academic publications and research.
+            </span>
+        </a>
+
+        <a href="https://www.linkedin.com/in/ludvikkjeldsberg/"
+           target="_blank"
+           rel="noopener noreferrer">
+            <span class="menu-title">LinkedIn</span>
+            <span class="menu-description">
+                Professional profile
+            </span>
+        </a>
+
+    </div>
+
+</details>
                     <summary>Academia</summary>
 
                     <div class="site-header__menu">
