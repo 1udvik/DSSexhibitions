@@ -746,11 +746,31 @@
          Database JavaScript
     ========================================= -->
 
-    <script type="module">
-        import { initializeTable } from "./Assets/JS/Table.js";
+    
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const dropdown = document.querySelector(".site-header__dropdown");
+        const summary = dropdown.querySelector("summary");
 
-        initializeTable();
-    </script>
+        summary.addEventListener("click", function (event) {
+            event.preventDefault();
+            dropdown.open = !dropdown.open;
+        });
+
+        document.addEventListener("click", function (event) {
+            if (!dropdown.contains(event.target)) {
+                dropdown.open = false;
+            }
+        });
+    });
+</script>
+
+<script type="module">
+    import { initializeTable } from "./Assets/JS/Table.js";
+
+    initializeTable();
+</script>
+
 
 </body>
 </html>
