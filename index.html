@@ -137,12 +137,12 @@
             background: #f3f3f3;
         }
 
-        .site-header__menu .menu-title {
-            display: block;
-            font-size: 13px;
-            font-weight: 700;
-            margin-bottom: 4px;
-        }
+        .site-header__dropdown[open] .site-header__menu .menu-title {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+    margin-bottom: 0;
+}
 
         .site-header__menu-heading {
             padding: 13px 14px 8px;
@@ -304,6 +304,33 @@
                 padding-right: 24px;
             }
         }
+
+        .site-header__dropdown[open] .site-header__menu .site-header__menu-social {
+    display: flex !important;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 22px 0 12px;
+    margin-top: 12px;
+    border-top: 1px solid #e8e8e8;
+}
+
+.site-header__dropdown[open] .site-header__menu .site-header__menu-social a {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+}
+
+.site-header__dropdown[open] .site-header__menu .site-header__menu-social svg {
+    display: block;
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+}
 
         /* =========================================
            Hero section
